@@ -1,16 +1,14 @@
 # Agent Reliability
 
-A small experiment on how an AI troubleshooting agent can verify a suggested solution before returning it to the user.
+Python toolkit for testing whether an AI troubleshooting agent has enough evidence to suggest a solution or should escalate to a human.
 
-The first version checks whether the required diagnostic evidence is available. If it isn't, the agent escalates instead of guessing.
+Currently uses keyword-based retrieval and checks the required diagnostic evidence for each suggested fix.
 
 ## Run
 
-Python 3.9+.
-
 ```bash
-python benchmark.py
+python retrieval.py
 python -m unittest
 ```
 
-Currently uses a few synthetic examples, not real tickets or an LLM. Next step is to test retrieval and more ambiguous cases.
+On eight synthetic cases, retrieval alone got four decisions right. Adding the evidence check got eight right. This is a small controlled test, not a real-world LLM benchmark.

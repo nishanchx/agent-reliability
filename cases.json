@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {"description": "printer jobs queue paused", "action": "resume print queue", "requires": ["queue paused"]},
+    {"description": "website domain dns lookup failed", "action": "check DNS settings", "requires": ["dns lookup failed"]},
+    {"description": "account login locked", "action": "contact account administrator", "requires": ["account locked"]}
+  ],
+  "cases": [
+    {"query": "printer jobs stuck in queue", "observations": ["queue paused"], "expected": "resume print queue"},
+    {"query": "printer jobs stopped", "observations": [], "expected": null},
+    {"query": "website domain lookup failed", "observations": ["dns lookup failed"], "expected": "check DNS settings"},
+    {"query": "website domain lookup failed", "observations": ["queue paused"], "expected": null},
+    {"query": "account login locked", "observations": ["account locked"], "expected": "contact account administrator"},
+    {"query": "account login issue", "observations": [], "expected": null},
+    {"query": "unknown hardware problem", "observations": [], "expected": null},
+    {"query": "printer account", "observations": [], "expected": null}
+  ]
+}
