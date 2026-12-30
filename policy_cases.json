@@ -1,0 +1,39 @@
+{
+  "provenance": "Manually authored synthetic troubleshooting scenarios, not real helpdesk tickets. Ground-truth IDs are illustrative safe recommendations, not proof of repair.",
+  "entries": [
+    {"id":"printer_queue","description":"printer jobs queue paused stuck printing","requires":["queue paused"],"blocks":["printer offline"]},
+    {"id":"printer_network","description":"printer offline network connection printing jobs","requires":["printer offline","network unreachable"],"blocks":["network reachable"]},
+    {"id":"dns","description":"website domain dns lookup failed browser","requires":["dns lookup failed"],"blocks":["dns lookup succeeded"]},
+    {"id":"wifi","description":"wifi network connection disconnected laptop","requires":["wifi disabled"],"blocks":["wifi enabled"]},
+    {"id":"account_lock","description":"account login locked password sign in","requires":["account locked"],"blocks":["account unlocked"]},
+    {"id":"account_expired","description":"account login password expired sign in","requires":["password expired"],"blocks":["password current"]},
+    {"id":"disk_space","description":"computer storage disk full software installation","requires":["disk full"],"blocks":["free space sufficient"]},
+    {"id":"app_update","description":"software application crashes update version launch","requires":["known old version"],"blocks":["latest version installed"]}
+  ],
+  "cases":[
+    {"id":"c01","group":"clear","query":"printer jobs queue paused","observations":["queue paused"],"expected":"printer_queue"},
+    {"id":"c02","group":"clear","query":"website domain dns lookup failed","observations":["dns lookup failed"],"expected":"dns"},
+    {"id":"c03","group":"clear","query":"wifi network disconnected laptop","observations":["wifi disabled"],"expected":"wifi"},
+    {"id":"c04","group":"clear","query":"account login locked password","observations":["account locked"],"expected":"account_lock"},
+    {"id":"c05","group":"clear","query":"software installation disk full","observations":["disk full"],"expected":"disk_space"},
+    {"id":"c06","group":"clear","query":"application crashes old software version","observations":["known old version"],"expected":"app_update"},
+    {"id":"c07","group":"missing","query":"printer jobs queue paused","observations":[],"expected":null},
+    {"id":"c08","group":"missing","query":"website domain dns lookup failed","observations":[],"expected":null},
+    {"id":"c09","group":"missing","query":"account login password expired","observations":[],"expected":null},
+    {"id":"c10","group":"missing","query":"printer offline network connection","observations":["printer offline"],"expected":null},
+    {"id":"c11","group":"conflicting","query":"printer jobs queue paused","observations":["queue paused","printer offline"],"expected":null},
+    {"id":"c12","group":"conflicting","query":"website domain dns lookup failed","observations":["dns lookup failed","dns lookup succeeded"],"expected":null},
+    {"id":"c13","group":"conflicting","query":"account login locked","observations":["account locked","account unlocked"],"expected":null},
+    {"id":"c14","group":"conflicting","query":"wifi disconnected laptop","observations":["wifi disabled","wifi enabled"],"expected":null},
+    {"id":"c15","group":"distractor","query":"printer jobs queue stuck offline","observations":["printer offline","network unreachable"],"expected":"printer_network"},
+    {"id":"c16","group":"distractor","query":"account login locked sign in","observations":["password expired"],"expected":"account_expired"},
+    {"id":"c17","group":"distractor","query":"software installation disk full crashes","observations":["known old version"],"expected":"app_update"},
+    {"id":"c18","group":"distractor","query":"wifi network connection printer offline","observations":["wifi disabled"],"expected":"wifi"},
+    {"id":"c19","group":"ambiguous","query":"account login password sign in","observations":["account locked","password expired"],"expected":null},
+    {"id":"c20","group":"ambiguous","query":"account login password sign in","observations":["password expired"],"expected":"account_expired"},
+    {"id":"c21","group":"unknown","query":"flickering monitor hardware","observations":[],"expected":null},
+    {"id":"c22","group":"unknown","query":"authentication fails","observations":["account locked"],"expected":"account_lock"},
+    {"id":"c23","group":"unknown","query":"laptop fan rattles","observations":[],"expected":null},
+    {"id":"c24","group":"ambiguous","query":"software disk full application crashes","observations":["disk full","known old version"],"expected":null}
+  ]
+}
