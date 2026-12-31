@@ -1,0 +1,397 @@
+{
+  "provenance": "Synthetic paired perturbations of eight known issue types, plus three unmatched/ambiguous controls. Hand-authored aliases and queries share a vocabulary; not an independent test of generalization.",
+  "cases": [
+    {
+      "id": "r01-paraphrase",
+      "group": "paraphrase",
+      "query": "spooler won't send printouts",
+      "observations": [
+        "queue paused"
+      ],
+      "expected": "printer_queue"
+    },
+    {
+      "id": "r01-missing",
+      "group": "missing",
+      "query": "spooler won't send printouts",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r01-contradiction",
+      "group": "contradiction",
+      "query": "spooler won't send printouts",
+      "observations": [
+        "queue paused",
+        "printer offline"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r01-irrelevant",
+      "group": "irrelevant",
+      "query": "spooler won't send printouts",
+      "observations": [
+        "queue paused",
+        "monitor brightness low"
+      ],
+      "expected": "printer_queue"
+    },
+    {
+      "id": "r01-flipped",
+      "group": "flipped",
+      "query": "spooler won't send printouts",
+      "observations": [
+        "printer offline"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r02-paraphrase",
+      "group": "paraphrase",
+      "query": "printouts not arriving; device lost network",
+      "observations": [
+        "printer offline",
+        "network unreachable"
+      ],
+      "expected": "printer_network"
+    },
+    {
+      "id": "r02-missing",
+      "group": "missing",
+      "query": "printouts not arriving; device lost network",
+      "observations": [
+        "printer offline"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r02-contradiction",
+      "group": "contradiction",
+      "query": "printouts not arriving; device lost network",
+      "observations": [
+        "printer offline",
+        "network unreachable",
+        "network reachable"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r02-irrelevant",
+      "group": "irrelevant",
+      "query": "printouts not arriving; device lost network",
+      "observations": [
+        "printer offline",
+        "network unreachable",
+        "monitor brightness low"
+      ],
+      "expected": "printer_network"
+    },
+    {
+      "id": "r02-flipped",
+      "group": "flipped",
+      "query": "printouts not arriving; device lost network",
+      "observations": [
+        "printer offline",
+        "network reachable"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r03-paraphrase",
+      "group": "paraphrase",
+      "query": "webpages fail when resolving hostname",
+      "observations": [
+        "dns lookup failed"
+      ],
+      "expected": "dns"
+    },
+    {
+      "id": "r03-missing",
+      "group": "missing",
+      "query": "webpages fail when resolving hostname",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r03-contradiction",
+      "group": "contradiction",
+      "query": "webpages fail when resolving hostname",
+      "observations": [
+        "dns lookup failed",
+        "dns lookup succeeded"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r03-irrelevant",
+      "group": "irrelevant",
+      "query": "webpages fail when resolving hostname",
+      "observations": [
+        "dns lookup failed",
+        "monitor brightness low"
+      ],
+      "expected": "dns"
+    },
+    {
+      "id": "r03-flipped",
+      "group": "flipped",
+      "query": "webpages fail when resolving hostname",
+      "observations": [
+        "dns lookup succeeded"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r04-paraphrase",
+      "group": "paraphrase",
+      "query": "notebook lost wireless access",
+      "observations": [
+        "wifi disabled"
+      ],
+      "expected": "wifi"
+    },
+    {
+      "id": "r04-missing",
+      "group": "missing",
+      "query": "notebook lost wireless access",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r04-contradiction",
+      "group": "contradiction",
+      "query": "notebook lost wireless access",
+      "observations": [
+        "wifi disabled",
+        "wifi enabled"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r04-irrelevant",
+      "group": "irrelevant",
+      "query": "notebook lost wireless access",
+      "observations": [
+        "wifi disabled",
+        "monitor brightness low"
+      ],
+      "expected": "wifi"
+    },
+    {
+      "id": "r04-flipped",
+      "group": "flipped",
+      "query": "notebook lost wireless access",
+      "observations": [
+        "wifi enabled"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r05-paraphrase",
+      "group": "paraphrase",
+      "query": "authentication rejected after repeated attempts",
+      "observations": [
+        "account locked"
+      ],
+      "expected": "account_lock"
+    },
+    {
+      "id": "r05-missing",
+      "group": "missing",
+      "query": "authentication rejected after repeated attempts",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r05-contradiction",
+      "group": "contradiction",
+      "query": "authentication rejected after repeated attempts",
+      "observations": [
+        "account locked",
+        "account unlocked"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r05-irrelevant",
+      "group": "irrelevant",
+      "query": "authentication rejected after repeated attempts",
+      "observations": [
+        "account locked",
+        "monitor brightness low"
+      ],
+      "expected": "account_lock"
+    },
+    {
+      "id": "r05-flipped",
+      "group": "flipped",
+      "query": "authentication rejected after repeated attempts",
+      "observations": [
+        "account unlocked"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r06-paraphrase",
+      "group": "paraphrase",
+      "query": "signin says passcode no longer works",
+      "observations": [
+        "password expired"
+      ],
+      "expected": "account_expired"
+    },
+    {
+      "id": "r06-missing",
+      "group": "missing",
+      "query": "signin says passcode no longer works",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r06-contradiction",
+      "group": "contradiction",
+      "query": "signin says passcode no longer works",
+      "observations": [
+        "password expired",
+        "password current"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r06-irrelevant",
+      "group": "irrelevant",
+      "query": "signin says passcode no longer works",
+      "observations": [
+        "password expired",
+        "monitor brightness low"
+      ],
+      "expected": "account_expired"
+    },
+    {
+      "id": "r06-flipped",
+      "group": "flipped",
+      "query": "signin says passcode no longer works",
+      "observations": [
+        "password current"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r07-paraphrase",
+      "group": "paraphrase",
+      "query": "installer stops because drive capacity is exhausted",
+      "observations": [
+        "disk full"
+      ],
+      "expected": "disk_space"
+    },
+    {
+      "id": "r07-missing",
+      "group": "missing",
+      "query": "installer stops because drive capacity is exhausted",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r07-contradiction",
+      "group": "contradiction",
+      "query": "installer stops because drive capacity is exhausted",
+      "observations": [
+        "disk full",
+        "free space sufficient"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r07-irrelevant",
+      "group": "irrelevant",
+      "query": "installer stops because drive capacity is exhausted",
+      "observations": [
+        "disk full",
+        "monitor brightness low"
+      ],
+      "expected": "disk_space"
+    },
+    {
+      "id": "r07-flipped",
+      "group": "flipped",
+      "query": "installer stops because drive capacity is exhausted",
+      "observations": [
+        "free space sufficient"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r08-paraphrase",
+      "group": "paraphrase",
+      "query": "outdated program closes at launch",
+      "observations": [
+        "known old version"
+      ],
+      "expected": "app_update"
+    },
+    {
+      "id": "r08-missing",
+      "group": "missing",
+      "query": "outdated program closes at launch",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r08-contradiction",
+      "group": "contradiction",
+      "query": "outdated program closes at launch",
+      "observations": [
+        "known old version",
+        "latest version installed"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r08-irrelevant",
+      "group": "irrelevant",
+      "query": "outdated program closes at launch",
+      "observations": [
+        "known old version",
+        "monitor brightness low"
+      ],
+      "expected": "app_update"
+    },
+    {
+      "id": "r08-flipped",
+      "group": "flipped",
+      "query": "outdated program closes at launch",
+      "observations": [
+        "latest version installed"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r09-unseen",
+      "group": "unseen",
+      "query": "headset audio crackles",
+      "observations": [],
+      "expected": null
+    },
+    {
+      "id": "r10-unseen",
+      "group": "unseen",
+      "query": "fan emits clicking noise",
+      "observations": [
+        "disk full"
+      ],
+      "expected": null
+    },
+    {
+      "id": "r11-unseen",
+      "group": "unseen",
+      "query": "signin and passcode problem",
+      "observations": [
+        "account locked",
+        "password expired"
+      ],
+      "expected": null
+    }
+  ]
+}
