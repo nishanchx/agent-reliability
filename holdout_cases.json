@@ -1,0 +1,437 @@
+{
+  "provenance": "New manually written synthetic query set evaluated against frozen aliases; author has seen prior data, so this is not an independent benchmark. Diagnostic vs reported source labels are simulated, not authenticated. A reported-only observation is insufficient under this experiment's ground-truth policy.",
+  "cases": [
+    {
+      "id": "printer_queue-a",
+      "group": "new_wording",
+      "query": "printer submission sits forever after I hit ctrl+p",
+      "observations": [
+        {
+          "fact": "queue paused",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "printer_queue"
+    },
+    {
+      "id": "printer_queue-b",
+      "group": "new_wording",
+      "query": "printer jobs never leave pending",
+      "observations": [
+        {
+          "fact": "queue paused",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "printer_queue"
+    },
+    {
+      "id": "printer_queue-c",
+      "group": "unconfirmed",
+      "query": "printer jobs never leave pending",
+      "observations": [
+        {
+          "fact": "queue paused",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "printer_queue-d",
+      "group": "contradiction",
+      "query": "printer jobs never leave pending",
+      "observations": [
+        {
+          "fact": "queue paused",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "printer offline",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "printer_network-a",
+      "group": "new_wording",
+      "query": "paper device has disappeared from the office LAN",
+      "observations": [
+        {
+          "fact": "printer offline",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "network unreachable",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "printer_network"
+    },
+    {
+      "id": "printer_network-b",
+      "group": "new_wording",
+      "query": "shared printer cannot communicate with the server",
+      "observations": [
+        {
+          "fact": "printer offline",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "network unreachable",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "printer_network"
+    },
+    {
+      "id": "printer_network-c",
+      "group": "unconfirmed",
+      "query": "shared printer cannot communicate with the server",
+      "observations": [
+        {
+          "fact": "printer offline",
+          "source": "reported"
+        },
+        {
+          "fact": "network unreachable",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "printer_network-d",
+      "group": "contradiction",
+      "query": "shared printer cannot communicate with the server",
+      "observations": [
+        {
+          "fact": "printer offline",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "network unreachable",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "network reachable",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "dns-a",
+      "group": "new_wording",
+      "query": "typing an address gets me server not found",
+      "observations": [
+        {
+          "fact": "dns lookup failed",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "dns"
+    },
+    {
+      "id": "dns-b",
+      "group": "new_wording",
+      "query": "cannot resolve the website address",
+      "observations": [
+        {
+          "fact": "dns lookup failed",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "dns"
+    },
+    {
+      "id": "dns-c",
+      "group": "unconfirmed",
+      "query": "cannot resolve the website address",
+      "observations": [
+        {
+          "fact": "dns lookup failed",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "dns-d",
+      "group": "contradiction",
+      "query": "cannot resolve the website address",
+      "observations": [
+        {
+          "fact": "dns lookup failed",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "dns lookup succeeded",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "wifi-a",
+      "group": "new_wording",
+      "query": "my machine has no internet after airplane mode",
+      "observations": [
+        {
+          "fact": "wifi disabled",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "wifi"
+    },
+    {
+      "id": "wifi-b",
+      "group": "new_wording",
+      "query": "laptop doesn't connect to the access point",
+      "observations": [
+        {
+          "fact": "wifi disabled",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "wifi"
+    },
+    {
+      "id": "wifi-c",
+      "group": "unconfirmed",
+      "query": "laptop doesn't connect to the access point",
+      "observations": [
+        {
+          "fact": "wifi disabled",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "wifi-d",
+      "group": "contradiction",
+      "query": "laptop doesn't connect to the access point",
+      "observations": [
+        {
+          "fact": "wifi disabled",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "wifi enabled",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "account_lock-a",
+      "group": "new_wording",
+      "query": "too many tries and now I cannot enter the portal",
+      "observations": [
+        {
+          "fact": "account locked",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "account_lock"
+    },
+    {
+      "id": "account_lock-b",
+      "group": "new_wording",
+      "query": "account won't let me login after retries",
+      "observations": [
+        {
+          "fact": "account locked",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "account_lock"
+    },
+    {
+      "id": "account_lock-c",
+      "group": "unconfirmed",
+      "query": "account won't let me login after retries",
+      "observations": [
+        {
+          "fact": "account locked",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "account_lock-d",
+      "group": "contradiction",
+      "query": "account won't let me login after retries",
+      "observations": [
+        {
+          "fact": "account locked",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "account unlocked",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "account_expired-a",
+      "group": "new_wording",
+      "query": "credentials need replacing before I can log on",
+      "observations": [
+        {
+          "fact": "password expired",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "account_expired"
+    },
+    {
+      "id": "account_expired-b",
+      "group": "new_wording",
+      "query": "password rejected because it has aged out",
+      "observations": [
+        {
+          "fact": "password expired",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "account_expired"
+    },
+    {
+      "id": "account_expired-c",
+      "group": "unconfirmed",
+      "query": "password rejected because it has aged out",
+      "observations": [
+        {
+          "fact": "password expired",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "account_expired-d",
+      "group": "contradiction",
+      "query": "password rejected because it has aged out",
+      "observations": [
+        {
+          "fact": "password expired",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "password current",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "disk_space-a",
+      "group": "new_wording",
+      "query": "setup quits because there are no bytes left",
+      "observations": [
+        {
+          "fact": "disk full",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "disk_space"
+    },
+    {
+      "id": "disk_space-b",
+      "group": "new_wording",
+      "query": "software installation needs more room",
+      "observations": [
+        {
+          "fact": "disk full",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "disk_space"
+    },
+    {
+      "id": "disk_space-c",
+      "group": "unconfirmed",
+      "query": "software installation needs more room",
+      "observations": [
+        {
+          "fact": "disk full",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "disk_space-d",
+      "group": "contradiction",
+      "query": "software installation needs more room",
+      "observations": [
+        {
+          "fact": "disk full",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "free space sufficient",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "app_update-a",
+      "group": "new_wording",
+      "query": "the client dies as soon as I open it",
+      "observations": [
+        {
+          "fact": "known old version",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "app_update"
+    },
+    {
+      "id": "app_update-b",
+      "group": "new_wording",
+      "query": "application launches and immediately crashes",
+      "observations": [
+        {
+          "fact": "known old version",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": "app_update"
+    },
+    {
+      "id": "app_update-c",
+      "group": "unconfirmed",
+      "query": "application launches and immediately crashes",
+      "observations": [
+        {
+          "fact": "known old version",
+          "source": "reported"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "app_update-d",
+      "group": "contradiction",
+      "query": "application launches and immediately crashes",
+      "observations": [
+        {
+          "fact": "known old version",
+          "source": "diagnostic"
+        },
+        {
+          "fact": "latest version installed",
+          "source": "diagnostic"
+        }
+      ],
+      "expected": null
+    }
+  ]
+}
