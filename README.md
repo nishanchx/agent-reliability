@@ -47,3 +47,17 @@ python robustness.py --output robustness_report.json
 | Alias + top-3 verification | 43/43 | 0 | 37.2% |
 
 Aliases map common troubleshooting terms before ranking. Evidence checks are unchanged. The vocabulary and test queries were designed together, so the perfect result is a controlled regression check, not evidence of generalization. Incorrect diagnostic facts that look internally consistent remain a risk. No LLM calls or real tickets are used.
+
+## New wording and observation trust
+
+Run `python holdout.py --output holdout_report.json` to compare frozen retrieval policies on 32 additional synthetic cases.
+
+| Policy | Correct | Wrong answers | Candidate recall |
+| --- | ---: | ---: | ---: |
+| Lexical + evidence | 17/32 | 8 | 56.25% |
+| Alias + evidence | 17/32 | 8 | 56.25% |
+| Alias + diagnostic-only evidence | 25/32 | 0 | 56.25% |
+
+Both retrieval methods miss seven resolvable cases. Filtering reported-only observations prevents eight unsupported answers in this constructed dataset. Source labels are simulated, not authenticated; incorrect diagnostic readings can still cause failures. The query author knew the previous vocabulary, and the dataset is not an independent benchmark.
+
+To evaluate model outputs, supply a JSONL file with one `{"id": "printer_queue-a", "prediction": "printer_queue"}` record for every case (use JSON null to abstain). Run `python holdout.py --predictions predictions.jsonl`. This compares raw predicted IDs with diagnostic-only validation. No model was run for the results above.
