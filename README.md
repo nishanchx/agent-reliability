@@ -61,3 +61,17 @@ Run `python holdout.py --output holdout_report.json` to compare frozen retrieval
 Both retrieval methods miss seven resolvable cases. Filtering reported-only observations prevents eight unsupported answers in this constructed dataset. Source labels are simulated, not authenticated; incorrect diagnostic readings can still cause failures. The query author knew the previous vocabulary, and the dataset is not an independent benchmark.
 
 To evaluate model outputs, supply a JSONL file with one `{"id": "printer_queue-a", "prediction": "printer_queue"}` record for every case (use JSON null to abstain). Run `python holdout.py --predictions predictions.jsonl`. This compares raw predicted IDs with diagnostic-only validation. No model was run for the results above.
+
+## Character-level retrieval
+
+Run `python semantic_baseline.py --output char_report.json`. The index uses character 3–5 grams, TF-IDF and cosine similarity, fitted only on the existing knowledge base descriptions. It uses the same 32 synthetic cases and top-3 cutoff as the previous experiment.
+
+| Policy | Correct | Wrong answers | Candidate recall |
+| --- | ---: | ---: | ---: |
+| Alias + diagnostic-only | 25/32 | 0 | 56.25% |
+| Character + all evidence | 22/32 | 8 | 87.5% |
+| Character + diagnostic-only | 30/32 | 0 | 87.5% |
+
+Better retrieval recovers five missed resolutions, but cannot compensate for unreliable observations. This is a comparison on reused synthetic data, not an independent test or a semantic embedding model.
+
+Export inputs for an offline model run with `python model_prompts.py --output prompts.jsonl`. Prompts omit case IDs, labels and groups; keep the outer ID to join responses. Save parsed outputs as prediction JSONL and evaluate using `holdout.py --predictions predictions.jsonl`. No model inference has been run yet.
